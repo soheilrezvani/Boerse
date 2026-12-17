@@ -1,0 +1,9 @@
+io.github.soheilrezvani.boerse.feature.assetdetail-pngs-0 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/generated/res/pngs/debug
+io.github.soheilrezvani.boerse.feature.assetdetail-updated_navigation_xml-1 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/generated/updated_navigation_xml/debug
+io.github.soheilrezvani.boerse.feature.assetdetail-mergeDebugResources-2 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+io.github.soheilrezvani.boerse.feature.assetdetail-mergeDebugResources-3 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+io.github.soheilrezvani.boerse.feature.assetdetail-debug-4 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/intermediates/merged_res/debug/mergeDebugResources
+io.github.soheilrezvani.boerse.feature.assetdetail-debug-5 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/build/intermediates/packaged_res/debug/packageDebugResources
+io.github.soheilrezvani.boerse.feature.assetdetail-debug-6 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/src/debug/res
+io.github.soheilrezvani.boerse.feature.assetdetail-main-7 /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/feature/assetdetail/src/main/res
+gradleHome-0 /Users/yaghoubarbabi/.gradle

@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml:2:13-83
+INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml:2:13-83
+	package
+		INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml
+	xmlns:android
+		ADDED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml:2:23-81
+uses-sdk
+INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml reason: use-sdk injection requested
+INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml
+INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml
+	android:targetSdkVersion
+		INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml
+	android:minSdkVersion
+		INJECTED from /Users/yaghoubarbabi/AndroidStudioProjects/Boerse/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest15062857352785358670.xml

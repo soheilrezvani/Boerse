@@ -1,0 +1,10 @@
+plugins {
+    alias(libs.plugins.boerse.jvm.library)
+}
+
+dependencies {
+    api(projects.core.model)
+    api(libs.kotlinx.coroutines.core)
+
+    testImplementation(projects.core.testing)
+}
