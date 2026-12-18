@@ -1,1 +1,0 @@
-io.github.soheilrezvani.boerse.core.ui
