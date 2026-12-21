@@ -91,6 +91,7 @@ androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core",
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 
 # --- Gradle plugins as libraries (compileOnly in build-logic, for convention plugins) ---
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -141,6 +142,7 @@ testing = [
     "truth",
     "turbine",
     "kotlinx-coroutines-test",
+    "kotlin-test"
 ]
 android-testing = [
     "androidx-test-ext-junit",
