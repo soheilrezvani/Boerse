@@ -15,8 +15,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import io.github.soheilrezvani.boerse.core.designsystem.theme.BoerseTheme
+import io.github.soheilrezvani.boerse.core.designsystem.theme.Spacing
 import io.github.soheilrezvani.boerse.core.model.Price
 
 
@@ -49,7 +49,7 @@ public fun PriceText(
         text = price.value.toPlainString(),
         modifier = modifier
             .drawBehind{ drawRect(flash.value)}
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = Spacing.xs),
         style = style.copy(fontFeatureSettings = "tnum"),
 
     )
