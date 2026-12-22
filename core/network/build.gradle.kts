@@ -6,6 +6,10 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.boerse.core.network"
+    lint {
+        // False positive on @Serializable. The Kotlin compiler still enforces Kotlin opt-in markers.
+        disable += "UnsafeOptInUsageError"
+    }
 }
 
 dependencies {
