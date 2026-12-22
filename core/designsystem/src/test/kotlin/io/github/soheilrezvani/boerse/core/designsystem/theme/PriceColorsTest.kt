@@ -2,9 +2,9 @@ package io.github.soheilrezvani.boerse.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import org.junit.Test
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import org.junit.Test
 
 class PriceColorsTest {
 
@@ -29,8 +29,8 @@ class PriceColorsTest {
     }
 
     @Test
-    fun `price colors meet WCAG AA contrast on the dark background`(){
-        with(DarkPriceColors){
+    fun `price colors meet WCAG AA contrast on the dark background`() {
+        with(DarkPriceColors) {
             listOf(gain, loss, neutral).forEach {
                 assertTrue(contrast(it, DarkColors.background) >= 4.5, "low contrast: $it")
             }

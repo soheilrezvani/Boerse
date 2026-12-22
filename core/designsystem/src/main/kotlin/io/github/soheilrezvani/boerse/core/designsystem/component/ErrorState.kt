@@ -21,19 +21,19 @@ public fun ErrorState(
     message: String,
     modifier: Modifier = Modifier,
     retryLabel: String? = null,
-    onRetry: (() -> Unit)? = null,
+    onRetry: (() -> Unit)? = null
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.md, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
         if (onRetry != null && retryLabel != null) {
             OutlinedButton(onClick = onRetry) { Text(retryLabel) }
@@ -51,7 +51,7 @@ private fun ErrorStatePreview() {
             ErrorState(
                 message = "Couldn't load prices. Check your connection.",
                 retryLabel = "Try again",
-                onRetry = {},
+                onRetry = {}
             )
         }
     }

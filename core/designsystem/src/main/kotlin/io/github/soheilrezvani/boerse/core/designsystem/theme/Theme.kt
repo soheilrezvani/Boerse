@@ -7,16 +7,13 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
 @Composable
-public fun BoerseTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit,
-) {
+public fun BoerseTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     CompositionLocalProvider(
-        LocalPriceColors provides if (darkTheme) DarkPriceColors else LightPriceColors,
+        LocalPriceColors provides if (darkTheme) DarkPriceColors else LightPriceColors
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) DarkColors else LightColors,
-            content = content,
+            content = content
         )
     }
 }

@@ -1,20 +1,19 @@
 package io.github.soheilrezvani.boerse.core.model
 
-import org.junit.Test
 import java.math.BigDecimal
 import kotlin.test.assertEquals
+import org.junit.Test
 
 class MoneyRoundingTest {
 
     private val btcUsd = Product(
         id = AssetId("BTC-USD"),
         quoteIncrement = BigDecimal("0.01"),
-        baseIncrement = BigDecimal("0.00000001"),
+        baseIncrement = BigDecimal("0.00000001")
     )
 
     private fun product(quote: String = "0.01", base: String = "0.00000001") =
         Product(AssetId("BTC-USD"), BigDecimal(quote), BigDecimal(base))
-
 
     @Test
     fun `quantity is truncated to the base increment`() {
@@ -58,12 +57,12 @@ class MoneyRoundingTest {
     }
 
     @Test
-    fun `display price pads to the tick scale`(){
+    fun `display price pads to the tick scale`() {
         assertEquals(BigDecimal("42.00"), btcUsd.displayPrice(Price.of("42")).value)
     }
 
     @Test
-    fun `display price handles ticks larger than one`(){
+    fun `display price handles ticks larger than one`() {
         val p = product(quote = "1E+1").displayPrice(Price.of("12345"))
         assertEquals(BigDecimal("12340"), p.value)
     }

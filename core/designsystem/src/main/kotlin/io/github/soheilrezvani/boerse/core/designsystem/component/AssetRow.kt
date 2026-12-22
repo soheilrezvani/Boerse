@@ -26,17 +26,11 @@ import io.github.soheilrezvani.boerse.core.designsystem.theme.Spacing
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 
-
 private const val NO_PRICE = "-"
 private val MinRowHeight = 56.dp
 
 @Composable
-public fun AssetRow(
-    assetId: AssetId,
-    price: Price?,
-    onClick: (AssetId) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+public fun AssetRow(assetId: AssetId, price: Price?, onClick: (AssetId) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -48,14 +42,14 @@ public fun AssetRow(
             }
             .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
             Text(assetId.base, style = MaterialTheme.typography.titleMedium)
             Text(
                 assetId.quote,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         if (price != null) PriceText(price) else Text(NO_PRICE)

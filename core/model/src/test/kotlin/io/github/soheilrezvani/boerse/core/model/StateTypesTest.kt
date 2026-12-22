@@ -1,8 +1,8 @@
 package io.github.soheilrezvani.boerse.core.model
 
-import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import org.junit.Test
 
 class StateTypesTest {
 
@@ -34,7 +34,7 @@ class StateTypesTest {
     }
 
     @Test
-    fun `an unknown order is never final`(){
+    fun `an unknown order is never final`() {
         assertEquals(false, OrderStatus.Unknown.isFinal)
     }
 }

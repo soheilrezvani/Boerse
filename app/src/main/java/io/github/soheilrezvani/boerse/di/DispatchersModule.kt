@@ -4,12 +4,11 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
-
 import io.github.soheilrezvani.boerse.core.domain.dispatcher.DispatcherProvider
+import java.time.Clock
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import java.time.Clock
 
 @Module
 @InstallIn(SingletonComponent::class)

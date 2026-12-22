@@ -10,5 +10,5 @@ public sealed interface ConnectionState {
             require(attempt >= 1) { "attempt must start at 1: $attempt" }
         }
     }
-    public data object Offline: ConnectionState
+    public data object Offline : ConnectionState
 }

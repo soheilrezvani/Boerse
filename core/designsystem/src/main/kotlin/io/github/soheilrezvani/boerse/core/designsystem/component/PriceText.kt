@@ -19,7 +19,6 @@ import io.github.soheilrezvani.boerse.core.designsystem.theme.BoerseTheme
 import io.github.soheilrezvani.boerse.core.designsystem.theme.Spacing
 import io.github.soheilrezvani.boerse.core.model.Price
 
-
 private const val FLASH_MILLIS = 600
 private const val FLASH_ALPHA = 0.25f
 
@@ -40,7 +39,7 @@ public fun PriceText(
             PriceDirection.Unchanged -> null
         }
         previous.value = price
-        if (target != null){
+        if (target != null) {
             flash.snapTo(target.copy(alpha = FLASH_ALPHA))
             flash.animateTo(Color.Transparent, tween(FLASH_MILLIS))
         }
@@ -48,9 +47,9 @@ public fun PriceText(
     Text(
         text = price.value.toPlainString(),
         modifier = modifier
-            .drawBehind{ drawRect(flash.value)}
+            .drawBehind { drawRect(flash.value) }
             .padding(horizontal = Spacing.xs),
-        style = style.copy(fontFeatureSettings = "tnum"),
+        style = style.copy(fontFeatureSettings = "tnum")
 
     )
 }
@@ -62,8 +61,8 @@ private class PreviousPrice(var value: Price? = null)
 @Preview(name = "Dark", uiMode = UI_MODE_NIGHT_YES)
 @Preview(name = "Large font", fontScale = 2f)
 @Composable
-private fun PriceTextPreview(){
-    BoerseTheme{
-        Surface { PriceText(Price.of("97234.50"))}
+private fun PriceTextPreview() {
+    BoerseTheme {
+        Surface { PriceText(Price.of("97234.50")) }
     }
 }

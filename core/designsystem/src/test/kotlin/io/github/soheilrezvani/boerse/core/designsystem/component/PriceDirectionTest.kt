@@ -1,8 +1,8 @@
 package io.github.soheilrezvani.boerse.core.designsystem.component
 
 import io.github.soheilrezvani.boerse.core.model.Price
-import org.junit.Test
 import kotlin.test.assertEquals
+import org.junit.Test
 
 class PriceDirectionTest {
 

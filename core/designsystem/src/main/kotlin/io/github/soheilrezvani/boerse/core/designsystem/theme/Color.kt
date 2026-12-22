@@ -9,7 +9,7 @@ internal val LightColors = lightColorScheme(
     onPrimary = Color.White,
     secondary = Color(0xFF4F5B70),
     background = Color.White,
-    surface = Color.White,
+    surface = Color.White
 )
 
 internal val DarkColors = darkColorScheme(
@@ -17,5 +17,5 @@ internal val DarkColors = darkColorScheme(
     onPrimary = Color(0xFF002E69),
     secondary = Color(0xFFB7C6DE),
     background = Color(0xFF141218),
-    surface = Color(0xFF141218),
+    surface = Color(0xFF141218)
 )

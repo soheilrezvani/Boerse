@@ -13,17 +13,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import io.github.soheilrezvani.boerse.core.designsystem.theme.BoerseTheme
 
-
 @Composable
-public fun LoadingState(
-    label: String,
-    modifier: Modifier = Modifier,
-) {
+public fun LoadingState(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
             .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator()
     }
