@@ -27,14 +27,6 @@ class CoinbaseParserTest {
     fun `fields the app does not use are ignored`() {
         assertIs<CoinbaseMessage.Ticker>(parser.parse(fixture("ticker_btc_usd.json")))
     }
-    @Test
-    fun `debug subscriptions`() {
-        val json = Json {
-            ignoreUnknownKeys = true
-            classDiscriminator = "type"
-        }
-        json.decodeFromString(CoinbaseMessage.serializer(), fixture("subscriptions.json"))
-    }
 
     @Test
     fun `subscription confirmation lists the products`() {
