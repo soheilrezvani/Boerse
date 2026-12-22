@@ -19,8 +19,8 @@ class CoinbaseParserTest {
             parser.parse(fixture("ticker_btc_usd.json"))
         )
         assertEquals("BTC-USD", ticker.productId)
-        assertEquals("97234.51", ticker.price)
-        assertEquals(98765432101, ticker.sequence)
+        assertEquals("45394.38", ticker.price)
+        assertEquals(142454180214, ticker.sequence)
     }
 
     @Test

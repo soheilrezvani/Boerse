@@ -5,8 +5,8 @@ import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlin.time.Instant
 import org.junit.Test
+import java.time.Instant
 
 class CoinbaseMapperTest {
 

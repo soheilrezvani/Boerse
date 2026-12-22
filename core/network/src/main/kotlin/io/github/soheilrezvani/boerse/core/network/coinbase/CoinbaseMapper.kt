@@ -3,7 +3,9 @@ package io.github.soheilrezvani.boerse.core.network.coinbase
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
-import kotlin.time.Instant
+import java.time.Instant
+import java.time.format.DateTimeParseException
+
 
 internal fun CoinbaseMessage.Ticker.toDomainOrNull(): Ticker? = try {
     Ticker(
@@ -14,6 +16,6 @@ internal fun CoinbaseMessage.Ticker.toDomainOrNull(): Ticker? = try {
     )
 } catch (_: IllegalArgumentException) {
     null
-} catch (_: IllegalArgumentException) {
+} catch (_: DateTimeParseException) {
     null
 }
