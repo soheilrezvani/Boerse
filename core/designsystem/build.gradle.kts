@@ -7,3 +7,6 @@ plugins {
 android {
     namespace = "io.github.soheilrezvani.boerse.core.designsystem"
 }
+dependencies {
+    api(projects.core.model)
+}
