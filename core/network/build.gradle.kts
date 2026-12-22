@@ -12,10 +12,12 @@ android {
 }
 
 dependencies {
-    api(libs.okhttp)
+    implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(projects.core.domain)
 
+    testImplementation(projects.core.testing)
+    testImplementation(libs.turbine)
     testImplementation(libs.okhttp.mockwebserver)
 }
