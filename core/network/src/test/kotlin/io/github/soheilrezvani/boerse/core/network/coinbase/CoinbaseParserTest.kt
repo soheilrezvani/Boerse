@@ -1,9 +1,9 @@
 package io.github.soheilrezvani.boerse.core.network.coinbase
 
-import kotlinx.serialization.json.Json
-import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlinx.serialization.json.Json
+import org.junit.Test
 
 class CoinbaseParserTest {
 
@@ -37,7 +37,9 @@ class CoinbaseParserTest {
     @Test
     fun `error message is parsed, not thrown`() {
         val error = assertIs<CoinbaseMessage.Error>(
-            parser.parse("""{"type":"error","message":"Failed to subscribe","reason":"BAD-PAIR is not a valid product"}"""),
+            parser.parse(
+                """{"type":"error","message":"Failed to subscribe","reason":"BAD-PAIR is not a valid product"}"""
+            )
         )
         assertEquals("Failed to subscribe", error.message)
     }
@@ -48,7 +50,7 @@ class CoinbaseParserTest {
     }
 
     @Test
-    fun `malformed json is unsupported , not a crash`(){
+    fun `malformed json is unsupported , not a crash`() {
         assertEquals(CoinbaseMessage.Unsupported, parser.parse("""{"type":"ticker","price":"""))
         assertEquals(CoinbaseMessage.Unsupported, parser.parse("not json"))
     }

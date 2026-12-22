@@ -14,9 +14,8 @@ internal sealed interface CoinbaseMessage {
         @SerialName("best_bid") val bestBid: String? = null,
         @SerialName("best_ask") val bestAsk: String? = null,
         @SerialName("open_24h") val open24h: String? = null,
-        val time: String,
+        val time: String
     ) : CoinbaseMessage
-
 
     @Serializable
     @SerialName("subscriptions")
@@ -25,13 +24,13 @@ internal sealed interface CoinbaseMessage {
         data class Channel(
             val name: String,
             @SerialName("product_ids")
-            val productIds: List<String>,
+            val productIds: List<String>
         )
     }
 
     @Serializable
     @SerialName("error")
-    data class Error(val message: String, val reason: String? = null): CoinbaseMessage
+    data class Error(val message: String, val reason: String? = null) : CoinbaseMessage
 
     data object Unsupported : CoinbaseMessage
 }

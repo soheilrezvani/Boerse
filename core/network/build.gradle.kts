@@ -7,7 +7,6 @@ plugins {
 android {
     namespace = "io.github.soheilrezvani.boerse.core.network"
     lint {
-        // False positive on @Serializable. The Kotlin compiler still enforces Kotlin opt-in markers.
         disable += "UnsafeOptInUsageError"
     }
 }
@@ -16,6 +15,7 @@ dependencies {
     api(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
+    implementation(projects.core.domain)
 
     testImplementation(libs.okhttp.mockwebserver)
 }
