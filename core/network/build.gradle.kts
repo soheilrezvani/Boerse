@@ -6,12 +6,19 @@ plugins {
 
 android {
     namespace = "io.github.soheilrezvani.boerse.core.network"
+    lint {
+        disable += "UnsafeOptInUsageError"
+    }
 }
 
 dependencies {
-    api(libs.okhttp)
+    implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
+    implementation(projects.core.domain)
+    implementation(libs.timber)
 
+    testImplementation(projects.core.testing)
+    testImplementation(libs.turbine)
     testImplementation(libs.okhttp.mockwebserver)
 }
