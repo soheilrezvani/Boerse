@@ -1,22 +1,21 @@
 package io.github.soheilrezvani.boerse.core.network.coinbase
 
+import java.lang.AutoCloseable
 import kotlinx.coroutines.channels.Channel
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
-import java.lang.AutoCloseable
 
-internal class FakeCoinbaseServer: AutoCloseable {
+internal class FakeCoinbaseServer : AutoCloseable {
 
     private val server = MockWebServer()
     private val connections = Channel<WebSocket>(Channel.UNLIMITED)
     private val subscriptions = Channel<String>(Channel.UNLIMITED)
     private val closeCodes = Channel<Int>(Channel.UNLIMITED)
 
-
-    fun start(){
+    fun start() {
         server.enqueue(MockResponse.Builder().webSocketUpgrade(FeedListener()).build())
         server.start()
     }
@@ -31,7 +30,7 @@ internal class FakeCoinbaseServer: AutoCloseable {
 
     override fun close() = server.close()
 
-    private inner class FeedListener: WebSocketListener() {
+    private inner class FeedListener : WebSocketListener() {
         override fun onOpen(webSocket: WebSocket, response: Response) {
             connections.trySend(webSocket)
         }
@@ -46,7 +45,7 @@ internal class FakeCoinbaseServer: AutoCloseable {
             closeCodes.trySend(code)
         }
     }
-    private companion object{
+    private companion object {
         const val CONFIRMATION =
             """{"type":"subscriptions","channels":[{"name":"ticker","product_ids":["BTC-USD"]}]}"""
     }

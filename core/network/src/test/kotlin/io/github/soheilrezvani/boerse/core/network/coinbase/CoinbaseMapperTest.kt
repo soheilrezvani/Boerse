@@ -3,10 +3,10 @@ package io.github.soheilrezvani.boerse.core.network.coinbase
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
+import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import org.junit.Test
-import java.time.Instant
 
 class CoinbaseMapperTest {
 

@@ -53,10 +53,15 @@ private class TickerListener(
     override fun onMessage(webSocket: WebSocket, text: String) {
         when (val message = parser.parse(text)) {
             is CoinbaseMessage.Ticker -> forward(message)
+
             is CoinbaseMessage.Error -> scope.close(IOException("Feed error: ${message.message}"))
+
             is CoinbaseMessage.Subscriptions -> Unit
-            CoinbaseMessage.Unsupported -> Timber.w("Dropped unreadable message: %s",
-                text.take(MAX_LOGGED_CHARS))
+
+            CoinbaseMessage.Unsupported -> Timber.w(
+                "Dropped unreadable message: %s",
+                text.take(MAX_LOGGED_CHARS)
+            )
         }
     }
 
@@ -68,15 +73,16 @@ private class TickerListener(
         scope.close(t as? IOException ?: java.io.IOException("Feed failed", t))
     }
 
-    private fun forward(message: CoinbaseMessage.Ticker){
+    private fun forward(message: CoinbaseMessage.Ticker) {
         val tick = message.toDomainOrNull()
-        if (tick == null)
+        if (tick == null) {
             Timber.w("Dropped invalid ticker: %s", message)
-        else
+        } else {
             scope.trySend(tick)
+        }
     }
 
-    private companion object{
+    private companion object {
         const val MAX_LOGGED_CHARS = 200
     }
 }

@@ -18,8 +18,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.debug.TickLogger
 import io.github.soheilrezvani.boerse.ui.theme.BoerseTheme
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

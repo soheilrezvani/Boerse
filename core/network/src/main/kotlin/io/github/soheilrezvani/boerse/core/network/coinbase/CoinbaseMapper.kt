@@ -6,7 +6,6 @@ import io.github.soheilrezvani.boerse.core.model.Ticker
 import java.time.Instant
 import java.time.format.DateTimeParseException
 
-
 internal fun CoinbaseMessage.Ticker.toDomainOrNull(): Ticker? = try {
     Ticker(
         assetId = AssetId(productId),

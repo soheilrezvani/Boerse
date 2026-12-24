@@ -3,16 +3,15 @@ package io.github.soheilrezvani.boerse.core.testing
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
+import java.time.Instant
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
-import java.time.Instant
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-
 
 class ReplaySourceTest {
 
@@ -51,7 +50,7 @@ class ReplaySourceTest {
     }
 
     @Test
-    fun `speed must be positive`(){
+    fun `speed must be positive`() {
         assertFailsWith<IllegalArgumentException> { replay(ticksPerSecond = 0) }
     }
 }

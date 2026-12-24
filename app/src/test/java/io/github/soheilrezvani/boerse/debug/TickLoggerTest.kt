@@ -4,25 +4,23 @@ import io.github.soheilrezvani.boerse.core.domain.market.MarketDataSource
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
+import java.io.IOException
+import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
-import org.junit.Test
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Test
 import timber.log.Timber
-import java.io.IOException
-import java.time.Instant
-
 
 class TickLoggerTest {
 
     private val btc = AssetId("BTC-USD")
     private val tick = Ticker(btc, Price.of("45394.38"), sequence = 1, time = Instant.EPOCH)
-
 
     @Test
     fun `lost feed is logged after the last tick, not thrown`() = runTest {

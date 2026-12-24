@@ -3,12 +3,12 @@ package io.github.soheilrezvani.boerse.core.network.coinbase
 import app.cash.turbine.test
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
+import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import kotlin.test.assertEquals
 
 class CoinbaseSourceIntegrationTest {
 
@@ -36,7 +36,7 @@ class CoinbaseSourceIntegrationTest {
             val connection = server.awaitConnection()
             assertEquals(
                 """{"type":"subscribe","product_ids":["BTC-USD"],"channels":["ticker"]}""",
-                server.awaitSubscription(),
+                server.awaitSubscription()
             )
 
             connection.send(tick(sequence = 1, price = "45394.38"))
