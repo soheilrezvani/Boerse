@@ -1,6 +1,5 @@
 package io.github.soheilrezvani.boerse.core.network.coinbase
 
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 internal class CoinbaseParser(
@@ -12,9 +11,7 @@ internal class CoinbaseParser(
 
     fun parse(text: String): CoinbaseMessage = try {
         json.decodeFromString(CoinbaseMessage.serializer(), text)
-    } catch (e: SerializationException) {
-        CoinbaseMessage.Unsupported
-    } catch (e: IllegalArgumentException) {
+    } catch (_: IllegalArgumentException) {
         CoinbaseMessage.Unsupported
     }
 }
