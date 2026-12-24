@@ -16,6 +16,7 @@ import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import okio.ByteString
 import okio.IOException
+import timber.log.Timber
 
 internal class CoinbaseSource(
     private val websocketFactory: WebSocket.Factory,
@@ -51,9 +52,11 @@ private class TickerListener(
 
     override fun onMessage(webSocket: WebSocket, text: String) {
         when (val message = parser.parse(text)) {
-            is CoinbaseMessage.Ticker -> message.toDomainOrNull()?.let { scope.trySend(it) }
+            is CoinbaseMessage.Ticker -> forward(message)
             is CoinbaseMessage.Error -> scope.close(IOException("Feed error: ${message.message}"))
-            is CoinbaseMessage.Subscriptions, CoinbaseMessage.Unsupported -> Unit
+            is CoinbaseMessage.Subscriptions -> Unit
+            CoinbaseMessage.Unsupported -> Timber.w("Dropped unreadable message: %s",
+                text.take(MAX_LOGGED_CHARS))
         }
     }
 
@@ -63,5 +66,17 @@ private class TickerListener(
 
     override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
         scope.close(t as? IOException ?: java.io.IOException("Feed failed", t))
+    }
+
+    private fun forward(message: CoinbaseMessage.Ticker){
+        val tick = message.toDomainOrNull()
+        if (tick == null)
+            Timber.w("Dropped invalid ticker: %s", message)
+        else
+            scope.trySend(tick)
+    }
+
+    private companion object{
+        const val MAX_LOGGED_CHARS = 200
     }
 }

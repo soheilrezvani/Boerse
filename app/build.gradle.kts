@@ -26,10 +26,12 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
 dependencies {
+    implementation(libs.timber)
     implementation(projects.core.designsystem)
     implementation(projects.core.data)
     implementation(projects.core.domain)
@@ -44,4 +46,6 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.bundles.lifecycle)
     implementation(libs.bundles.navigation3)
+    testImplementation(libs.kotlin.test)
+    testImplementation(projects.core.testing)
 }

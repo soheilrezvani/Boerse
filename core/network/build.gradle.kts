@@ -16,6 +16,7 @@ dependencies {
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(projects.core.domain)
+    implementation(libs.timber)
 
     testImplementation(projects.core.testing)
     testImplementation(libs.turbine)
