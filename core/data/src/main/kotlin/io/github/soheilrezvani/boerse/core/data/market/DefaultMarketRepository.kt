@@ -6,6 +6,7 @@ import io.github.soheilrezvani.boerse.core.model.ConnectionState
 import io.github.soheilrezvani.boerse.core.model.MarketPrice
 import io.github.soheilrezvani.boerse.core.model.Ticker
 import java.io.IOException
+import java.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
@@ -24,7 +25,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.shareIn
-import java.time.Clock
 
 internal class DefaultMarketRepository(
     private val source: MarketDataSource,

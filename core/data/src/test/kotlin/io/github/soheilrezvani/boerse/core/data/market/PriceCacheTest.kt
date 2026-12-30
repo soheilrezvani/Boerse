@@ -3,15 +3,15 @@ package io.github.soheilrezvani.boerse.core.data.market
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneOffset
 import kotlin.test.assertEquals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import org.junit.Test
-import java.time.ZoneOffset
-import java.time.Clock
 
 class PriceCacheTest {
 
@@ -72,7 +72,7 @@ class PriceCacheTest {
     }
 
     @Test
-    fun `arrival time comes the device clock, not the exchange`(){
+    fun `arrival time comes the device clock, not the exchange`() {
         cache.put(tick(btc, sequence = 1))
 
         assertEquals(now, cache.prices.value[btc]?.receivedAt)

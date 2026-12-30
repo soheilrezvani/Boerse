@@ -37,17 +37,15 @@ class DefaultMarketRepositoryTest {
 
     private fun tick(sequence: Long) = Ticker(btc, Price.of("100.00"), sequence, Instant.EPOCH)
 
-    private fun TestScope.repository(
-        source: MarketDataSource,
-        network: NetworkMonitor = FakeNetworkMonitor(),
-    ) = DefaultMarketRepository(
-        source = source,
-        networkMonitor = network,
-        assetIds = setOf(btc),
-        backOff = BackoffPolicy(random = NoJitter),
-        clock = VirtualClock(testScheduler),
-        appScope = backgroundScope
-    )
+    private fun TestScope.repository(source: MarketDataSource, network: NetworkMonitor = FakeNetworkMonitor()) =
+        DefaultMarketRepository(
+            source = source,
+            networkMonitor = network,
+            assetIds = setOf(btc),
+            backOff = BackoffPolicy(random = NoJitter),
+            clock = VirtualClock(testScheduler),
+            appScope = backgroundScope
+        )
 
     @Test
     fun `two collectors share one connection`() = runTest {
