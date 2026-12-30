@@ -12,5 +12,6 @@ dependencies {
     implementation(projects.core.network)
     implementation(projects.core.database)
 
+    testImplementation(libs.turbine)
     testImplementation(projects.core.testing)
 }
