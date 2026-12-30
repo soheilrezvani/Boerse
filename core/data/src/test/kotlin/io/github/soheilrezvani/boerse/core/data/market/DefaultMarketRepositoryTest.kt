@@ -5,8 +5,10 @@ import app.cash.turbine.turbineScope
 import io.github.soheilrezvani.boerse.core.domain.market.MarketDataSource
 import io.github.soheilrezvani.boerse.core.model.AssetId
 import io.github.soheilrezvani.boerse.core.model.ConnectionState
+import io.github.soheilrezvani.boerse.core.model.MarketPrice
 import io.github.soheilrezvani.boerse.core.model.Price
 import io.github.soheilrezvani.boerse.core.model.Ticker
+import io.github.soheilrezvani.boerse.core.testing.VirtualClock
 import java.io.IOException
 import java.time.Instant
 import kotlin.test.assertEquals
@@ -35,14 +37,17 @@ class DefaultMarketRepositoryTest {
 
     private fun tick(sequence: Long) = Ticker(btc, Price.of("100.00"), sequence, Instant.EPOCH)
 
-    private fun TestScope.repository(source: MarketDataSource, network: NetworkMonitor = FakeNetworkMonitor()) =
-        DefaultMarketRepository(
-            source,
-            network,
-            setOf(btc),
-            BackoffPolicy(random = NoJitter),
-            backgroundScope
-        )
+    private fun TestScope.repository(
+        source: MarketDataSource,
+        network: NetworkMonitor = FakeNetworkMonitor(),
+    ) = DefaultMarketRepository(
+        source = source,
+        networkMonitor = network,
+        assetIds = setOf(btc),
+        backOff = BackoffPolicy(random = NoJitter),
+        clock = VirtualClock(testScheduler),
+        appScope = backgroundScope
+    )
 
     @Test
     fun `two collectors share one connection`() = runTest {
@@ -58,8 +63,8 @@ class DefaultMarketRepositoryTest {
 
             source.send(tick(sequence = 1))
 
-            assertEquals(mapOf(btc to tick(sequence = 1)), first.awaitItem())
-            assertEquals(mapOf(btc to tick(sequence = 1)), second.awaitItem())
+            assertEquals(mapOf(btc to MarketPrice(tick(sequence = 1), isStale = false)), first.awaitItem())
+            assertEquals(mapOf(btc to MarketPrice(tick(sequence = 1), isStale = false)), second.awaitItem())
             assertEquals(1, source.openedAt.size)
         }
     }
@@ -119,10 +124,10 @@ class DefaultMarketRepositoryTest {
             source.send(tick(sequence = 1))
             awaitItem()
         }
-        delay(10.seconds)
+        delay(20.seconds)
         assertEquals(0, source.openNow)
 
-        assertEquals(mapOf(btc to tick(sequence = 1)), repository.prices.first())
+        assertEquals(mapOf(btc to MarketPrice(tick(sequence = 1), isStale = true)), repository.prices.first())
         assertEquals(ConnectionState.Connecting, repository.connectionState.first())
     }
 

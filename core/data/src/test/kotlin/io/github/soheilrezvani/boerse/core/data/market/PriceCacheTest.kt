@@ -10,12 +10,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import org.junit.Test
+import java.time.ZoneOffset
+import java.time.Clock
 
 class PriceCacheTest {
 
     private val btc = AssetId("BTC-USD")
     private val eth = AssetId("ETH-USD")
-    private val cache = PriceCache()
+    private val now = Instant.parse("2026-12-30T12:00:00Z")
+    private val cache = PriceCache(Clock.fixed(now, ZoneOffset.UTC))
 
     private fun tick(assetId: AssetId, sequence: Long, price: String = "100.00") =
         Ticker(assetId, Price.of(price), sequence, Instant.EPOCH)
@@ -25,7 +28,7 @@ class PriceCacheTest {
         cache.put(tick(btc, sequence = 1, price = "100.00"))
         cache.put(tick(btc, sequence = 2, price = "101.00"))
 
-        assertEquals(Price.of("101.00"), cache.prices.value[btc]?.price)
+        assertEquals(Price.of("101.00"), cache.prices.value[btc]?.ticker?.price)
     }
 
     @Test
@@ -33,7 +36,7 @@ class PriceCacheTest {
         cache.put(tick(btc, sequence = 5, price = "105.00"))
         cache.put(tick(btc, sequence = 4, price = "104.00"))
 
-        assertEquals(Price.of("105.00"), cache.prices.value[btc]?.price)
+        assertEquals(Price.of("105.00"), cache.prices.value[btc]?.ticker?.price)
     }
 
     @Test
@@ -41,7 +44,7 @@ class PriceCacheTest {
         cache.put(tick(btc, sequence = 4, price = "100.00"))
         cache.put(tick(btc, sequence = 4, price = "101.00"))
 
-        assertEquals(Price.of("100.00"), cache.prices.value[btc]?.price)
+        assertEquals(Price.of("100.00"), cache.prices.value[btc]?.ticker?.price)
     }
 
     @Test
@@ -63,8 +66,15 @@ class PriceCacheTest {
         assertEquals(
             mapOf(btc to 1_000L, eth to 1_000L),
             cache.prices.value.mapValues {
-                it.value.sequence
+                it.value.ticker.sequence
             }
         )
+    }
+
+    @Test
+    fun `arrival time comes the device clock, not the exchange`(){
+        cache.put(tick(btc, sequence = 1))
+
+        assertEquals(now, cache.prices.value[btc]?.receivedAt)
     }
 }
