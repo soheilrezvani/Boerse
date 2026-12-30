@@ -8,6 +8,7 @@ import java.io.IOException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,7 +16,9 @@ import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.retryWhen
@@ -23,6 +26,7 @@ import kotlinx.coroutines.flow.shareIn
 
 internal class DefaultMarketRepository(
     private val source: MarketDataSource,
+    private val networkMonitor: NetworkMonitor,
     private val assetIds: Set<AssetId>,
     private val backOff: BackoffPolicy,
     appScope: CoroutineScope
@@ -42,7 +46,18 @@ internal class DefaultMarketRepository(
     override val prices: Flow<Map<AssetId, Ticker>> =
         combine(connectionState, cache.prices) { _, prices -> prices }.distinctUntilChanged()
 
-    private fun connect(): Flow<ConnectionState> = flow {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun connect(): Flow<ConnectionState> = networkMonitor.isOnline
+        .distinctUntilChanged()
+        .flatMapLatest { isOnline ->
+            if (isOnline) {
+                stream()
+            } else {
+                flowOf(ConnectionState.Offline)
+            }
+        }.distinctUntilChanged()
+
+    private fun stream(): Flow<ConnectionState> = flow {
         var failures = 0
         emit(ConnectionState.Connecting)
         emitAll(
@@ -60,5 +75,5 @@ internal class DefaultMarketRepository(
                     true
                 }
         )
-    }.distinctUntilChanged()
+    }
 }
