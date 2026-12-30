@@ -44,10 +44,4 @@ class BackoffPolicyTest {
     fun `attempt below one is rejected`() {
         assertFailsWith<IllegalArgumentException> { BackoffPolicy().delayFor(attempt = 0) }
     }
-
-    private object NoJitter : Random() {
-        override fun nextBits(bitCount: Int): Int = 0
-
-        override fun nextDouble(): Double = 0.0
-    }
 }
